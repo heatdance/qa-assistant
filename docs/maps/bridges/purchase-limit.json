@@ -1,0 +1,17 @@
+{
+  "id": "purchase-limit",
+  "title": "Purchase limit per product",
+  "keywords": ["purchase limit", "max quantity", "quantity refused", "limit per product"],
+  "wiki": [
+    {"space": "SHOP", "page_id": "0", "role": "requirement: limit field, validation, refusal text"}
+  ],
+  "code_entries": [
+    {"path": "services/catalogue/src/product/limit.py", "why": "validation of the limit value"},
+    {"path": "services/storefront/src/cart/add_item.py", "why": "refusal of a quantity above the limit"},
+    {"path": "services/admin/src/product/editor.tsx", "why": "the field and its message in the editor"}
+  ],
+  "console_hint": "catalogue service log: lines with 'purchase_limit'",
+  "ui_hint": "admin → Products → open a product → field 'Purchase limit'",
+  "deep_context": {"path": "docs/maps/deep/purchase-limit.md", "load": "on_topic_match_only"},
+  "verified_at": "2026-12-07"
+}

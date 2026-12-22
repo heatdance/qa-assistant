@@ -1,0 +1,28 @@
+{
+  "id": "admin.product.purchase-limit.edit",
+  "shell": "admin",
+  "where": "Admin → Products → the product's editor",
+  "how": [
+    {"step": "Open the admin login", "locator": "url=local.admin"},
+    {"step": "Type the admin username", "locator": "role=textbox name='Username'"},
+    {"step": "Type the admin password", "locator": "role=textbox name='Password'"},
+    {"step": "Press Log in", "locator": "role=button name='Log in'"},
+    {"step": "Open Products", "locator": "role=link name='Products'"},
+    {"step": "Open the product", "locator": "role=link name='<product name>'"},
+    {"step": "Type the value", "locator": "role=spinbutton name='Purchase limit'"},
+    {"step": "Press Save", "locator": "role=button name='Save'"}
+  ],
+  "preconditions": [
+    "Local stack up at the build under test",
+    "An admin account of the demo data (credentials kept outside the repo)",
+    "A product without a purchase limit"
+  ],
+  "oracle": [
+    {"via": "ui", "check": "Toast 'Product updated'; the editor stays open"},
+    {"via": "ui", "check": "After a reload the field 'Purchase limit' shows 5"},
+    {"via": "db", "check": "products.purchase_limit = 5 for the product"},
+    {"via": "console", "check": "catalogue log has no validation error after the save"}
+  ],
+  "verified": {"site": "local", "build": "1.4.0+abc1234", "on": "2026-12-07", "by": "operator"},
+  "notes": "Not walked yet: clearing the field, a refused 0, CSV import."
+}

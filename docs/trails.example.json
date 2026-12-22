@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "description": "Copy to trails.json (gitignored). Personal routes for /assistant: hooks only, not session logs.",
+  "trails": [
+    {"id": "limit-cache", "bridge_id": "purchase-limit", "situation": "New limit not applied in the cart", "gotcha": "Storefront caches a product for 60 s; wait or restart the storefront before judging", "verified_at": "2026-12-07"}
+  ]
+}

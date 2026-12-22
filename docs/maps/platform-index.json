@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "areas": [
+    {"id": "storefront", "what": "catalogue, cart, checkout for buyers", "shell": "shop", "code": "services/storefront"},
+    {"id": "admin", "what": "product editor, price lists, CSV import and export", "shell": "admin", "code": "services/admin"},
+    {"id": "catalogue", "what": "products, limits, stock; the source of truth for both shells", "shell": null, "code": "services/catalogue"}
+  ],
+  "first_reads": ["docs/maps/bridges/INDEX.json"]
+}

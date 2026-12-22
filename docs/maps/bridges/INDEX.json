@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "bridges": [
+    {"id": "purchase-limit", "keywords": ["purchase limit", "max quantity", "quantity refused", "limit per product"], "path": "docs/maps/bridges/purchase-limit.json"}
+  ]
+}

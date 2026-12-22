@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "description": "Schemas and caps of the investigation map. The map points to sources; it never copies them.",
+  "content_policy": ["no secrets, tokens or passwords", "no session logs, DOM dumps or HAR files", "no personal data of real users"],
+  "layers": {
+    "platform_index": {"path": "docs/maps/platform-index.json", "load": "always", "role": "stable overview of the areas; rarely grows"},
+    "bridges": {"dir": "docs/maps/bridges/", "index": "docs/maps/bridges/INDEX.json", "load": "the index always; one bridge on a keyword match", "role": "topic → wiki anchors → code entry points"},
+    "deep_context": {"dir": "docs/maps/deep/", "load": "only when the matched bridge has deep_context.path", "role": "happy-path recipe and gotchas"},
+    "flows": {"dir": "docs/maps/flows/", "load": "the flows of the topic", "role": "verified UI flows"},
+    "personal_trails": {"path": "trails.json (gitignored)", "load": "if present", "role": "private gotchas"}
+  },
+  "index_schema": {"required": ["bridges"], "bridge_item": {"required": ["id", "keywords", "path"]}},
+  "bridge_schema": {
+    "required": ["id", "title", "keywords", "wiki", "code_entries", "verified_at"],
+    "max_code_entries": 5,
+    "max_why_chars": 80,
+    "optional": ["console_hint", "log_hint", "ui_hint", "needs_wiki", "deep_context"],
+    "deep_context": {"required": ["path", "load"], "load_enum": ["on_topic_match_only"]}
+  },
+  "flow_schema": {
+    "required": ["id", "shell", "where", "how", "preconditions", "oracle", "verified"],
+    "how_item": {"required": ["step", "locator"]},
+    "oracle_item": {"required": ["via", "check"], "via_enum": ["ui", "db", "console"]},
+    "verified": {"required": ["site", "build", "on", "by"]}
+  },
+  "trail_schema": {"required": ["id", "situation", "gotcha", "verified_at"], "optional": ["bridge_id"]},
+  "trail_caps": {"max_trails": 40, "max_situation_chars": 80, "max_gotcha_chars": 120, "max_file_bytes": 32768, "evict": "oldest by verified_at when over max_trails"},
+  "write_rule": "Write at the end of a session only. Prefer replacing or enriching an entry to adding one. A flow step that failed and was not re-verified loses its verified block."
+}
